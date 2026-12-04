@@ -27,6 +27,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
+      - name: Preserve LF line endings before checkout
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -36,21 +38,35 @@ jobs:
       - name: Run Claims Guard and bundle tests
         run: node --test packs/claims-guard-pack/tests/claims-guard.test.mjs packs/tests/bundle.test.mjs
       - name: Clean-environment consumer smoke test
-        shell: bash
         run: |
-          CONSUMER_CG="$(mktemp -d)"
-          cp -R packs/claims-guard-pack/* "$CONSUMER_CG/"
-          cd "$CONSUMER_CG"
-          node scripts/claims-guard.mjs fixtures/clean-launch-page.md
-          set +e
-          node scripts/claims-guard.mjs fixtures/failing-launch-page.md
-          FAIL_RC=$?
-          set -e
-          test "$FAIL_RC" -eq 1
-          node --test tests/claims-guard.test.mjs
+          node --input-type=module -e '
+            import { cpSync, mkdtempSync, rmSync } from "node:fs";
+            import { tmpdir } from "node:os";
+            import { join, resolve } from "node:path";
+            import { spawnSync } from "node:child_process";
 
-          CONSUMER_ABOS="$(mktemp -d)"
-          cp -R "${{ github.workspace }}/packs/"* "$CONSUMER_ABOS/"
-          cd "$CONSUMER_ABOS"
-          node scripts/abos-check.mjs --verify-manifest
-          node --test tests/bundle.test.mjs
+            function runNode(args, cwd, expectedCode = 0) {
+              const res = spawnSync(process.execPath, args, { cwd, encoding: "utf8" });
+              if (res.stdout) process.stdout.write(res.stdout);
+              if (res.stderr) process.stderr.write(res.stderr);
+              if (res.status !== expectedCode) {
+                throw new Error(`Expected exit ${expectedCode}, got ${res.status} for node ${args.join(" ")} in ${cwd}`);
+              }
+            }
+
+            const cgDir = mkdtempSync(join(tmpdir(), "consumer-cg-"));
+            const abosDir = mkdtempSync(join(tmpdir(), "consumer-abos-"));
+            try {
+              cpSync(resolve("packs/claims-guard-pack"), cgDir, { recursive: true });
+              runNode(["scripts/claims-guard.mjs", "fixtures/clean-launch-page.md"], cgDir, 0);
+              runNode(["scripts/claims-guard.mjs", "fixtures/failing-launch-page.md"], cgDir, 1);
+              runNode(["--test", "tests/claims-guard.test.mjs"], cgDir, 0);
+
+              cpSync(resolve("packs"), abosDir, { recursive: true });
+              runNode(["scripts/abos-check.mjs", "--verify-manifest"], abosDir, 0);
+              runNode(["--test", "tests/bundle.test.mjs"], abosDir, 0);
+            } finally {
+              rmSync(cgDir, { recursive: true, force: true });
+              rmSync(abosDir, { recursive: true, force: true });
+            }
+          '
