@@ -1,0 +1,56 @@
+name: Packs Verification CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packs/**'
+      - '.github/workflows/packs-ci.yml'
+  pull_request:
+    paths:
+      - 'packs/**'
+      - '.github/workflows/packs-ci.yml'
+
+concurrency:
+  group: packs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-packs:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify packs MANIFEST.json integrity
+        run: node packs/scripts/abos-check.mjs --verify-manifest
+      - name: Run Claims Guard and bundle tests
+        run: node --test packs/claims-guard-pack/tests/claims-guard.test.mjs packs/tests/bundle.test.mjs
+      - name: Clean-environment consumer smoke test
+        shell: bash
+        run: |
+          CONSUMER_CG="$(mktemp -d)"
+          cp -R packs/claims-guard-pack/* "$CONSUMER_CG/"
+          cd "$CONSUMER_CG"
+          node scripts/claims-guard.mjs fixtures/clean-launch-page.md
+          set +e
+          node scripts/claims-guard.mjs fixtures/failing-launch-page.md
+          FAIL_RC=$?
+          set -e
+          test "$FAIL_RC" -eq 1
+          node --test tests/claims-guard.test.mjs
+
+          CONSUMER_ABOS="$(mktemp -d)"
+          cp -R "${{ github.workspace }}/packs/"* "$CONSUMER_ABOS/"
+          cd "$CONSUMER_ABOS"
+          node scripts/abos-check.mjs --verify-manifest
+          node --test tests/bundle.test.mjs
