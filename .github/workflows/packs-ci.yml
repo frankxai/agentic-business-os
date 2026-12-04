@@ -1,0 +1,74 @@
+name: Packs Verification CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packs/**'
+      - '.github/workflows/packs-ci.yml'
+  pull_request:
+    paths:
+      - 'packs/**'
+      - '.github/workflows/packs-ci.yml'
+
+concurrency:
+  group: packs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-packs:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Preserve LF line endings before checkout
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify packs MANIFEST.json integrity
+        run: node packs/scripts/abos-check.mjs --verify-manifest
+      - name: Run Claims Guard and bundle tests
+        run: node --test packs/claims-guard-pack/tests/claims-guard.test.mjs packs/tests/bundle.test.mjs
+      - name: Clean-environment consumer smoke test
+        shell: bash
+        run: |
+          node --input-type=module <<'EOF'
+          import { cpSync, mkdtempSync, rmSync } from "node:fs";
+          import { tmpdir } from "node:os";
+          import { join, resolve } from "node:path";
+          import { spawnSync } from "node:child_process";
+
+          function runNode(args, cwd, expectedCode = 0) {
+            const res = spawnSync(process.execPath, args, { cwd, encoding: "utf8" });
+            if (res.stdout) process.stdout.write(res.stdout);
+            if (res.stderr) process.stderr.write(res.stderr);
+            if (res.status !== expectedCode) {
+              throw new Error(`Expected exit ${expectedCode}, got ${res.status} for node ${args.join(" ")} in ${cwd}`);
+            }
+          }
+
+          const cgDir = mkdtempSync(join(tmpdir(), "consumer-cg-"));
+          const abosDir = mkdtempSync(join(tmpdir(), "consumer-abos-"));
+          try {
+            cpSync(resolve("packs/claims-guard-pack"), cgDir, { recursive: true });
+            runNode(["scripts/claims-guard.mjs", "fixtures/clean-launch-page.md"], cgDir, 0);
+            runNode(["scripts/claims-guard.mjs", "fixtures/failing-launch-page.md"], cgDir, 1);
+            runNode(["--test", "tests/claims-guard.test.mjs"], cgDir, 0);
+
+            cpSync(resolve("packs"), abosDir, { recursive: true });
+            runNode(["scripts/abos-check.mjs", "--verify-manifest"], abosDir, 0);
+            runNode(["--test", "tests/bundle.test.mjs"], abosDir, 0);
+            console.log("CONSUMER_SMOKE_PASS");
+          } finally {
+            rmSync(cgDir, { recursive: true, force: true });
+            rmSync(abosDir, { recursive: true, force: true });
+          }
+          EOF

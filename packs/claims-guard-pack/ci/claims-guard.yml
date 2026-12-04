@@ -1,0 +1,20 @@
+name: Claims Guard Pre-Publish Audit
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'docs/**'
+      - 'app/**'
+
+jobs:
+  claims-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Claims Guard audit
+        run: node packs/claims-guard-pack/scripts/claims-guard.mjs content docs --strict
