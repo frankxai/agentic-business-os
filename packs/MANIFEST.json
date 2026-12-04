@@ -1,0 +1,140 @@
+{
+  "productId": "abos-pack-bundle",
+  "version": "0.2.0",
+  "releasedAt": "2026-12-04",
+  "fileCount": 22,
+  "files": [
+    {
+      "filename": "business-intelligence-pack/manifest.json",
+      "bytes": 324,
+      "lines": 11,
+      "sha256": "71ab0822bcd807e0dc5a79f6fc6400697671e8bd79f186a649544526e5db5b71"
+    },
+    {
+      "filename": "business-intelligence-pack/scripts/bi-vault.mjs",
+      "bytes": 2985,
+      "lines": 78,
+      "sha256": "8f4ae5b9fee94eb17a73199869b38f1639357173c7e43dd4ce371d43b19079cf"
+    },
+    {
+      "filename": "business-intelligence-pack/SKILL.md",
+      "bytes": 2277,
+      "lines": 53,
+      "sha256": "bfcf9192052b2785b6b436c815285e42633a5e4222887297c7f018554f575331"
+    },
+    {
+      "filename": "claims-guard-pack/ci/claims-guard.yml",
+      "bytes": 448,
+      "lines": 20,
+      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+    },
+    {
+      "filename": "claims-guard-pack/fixtures/clean-launch-page.md",
+      "bytes": 612,
+      "lines": 13,
+      "sha256": "3e97b82c1ee1e13926275f0c9977b030bd4fd41b191f0806cc9829206d8e24bc"
+    },
+    {
+      "filename": "claims-guard-pack/fixtures/failing-launch-page.md",
+      "bytes": 406,
+      "lines": 7,
+      "sha256": "a3417101fdce93603cd699748ee34bb20048f3871a4dd44833da40b7dbe53daa"
+    },
+    {
+      "filename": "claims-guard-pack/manifest.json",
+      "bytes": 489,
+      "lines": 17,
+      "sha256": "e38e8202db89ed0ddaf3add5fe4689521bff1cba0feeb36d44344eca964c13de"
+    },
+    {
+      "filename": "claims-guard-pack/PRODUCT.md",
+      "bytes": 2830,
+      "lines": 41,
+      "sha256": "f3fe69a091f3002184ed185b1595c8c49a6b5a2fc39e16d887b61bd1f8f7a888"
+    },
+    {
+      "filename": "claims-guard-pack/scripts/claims-guard.mjs",
+      "bytes": 8352,
+      "lines": 199,
+      "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879"
+    },
+    {
+      "filename": "claims-guard-pack/SKILL.md",
+      "bytes": 3288,
+      "lines": 69,
+      "sha256": "ecc0a1626f2ac6c654758ed9a9e81703108a196e2cb7db8dc5addb3c53894103"
+    },
+    {
+      "filename": "claims-guard-pack/tests/claims-guard.test.mjs",
+      "bytes": 2081,
+      "lines": 44,
+      "sha256": "d37e27658b402a47b27937664665328e50079a7e317a6c2a2f7ab39b4ab549ea"
+    },
+    {
+      "filename": "design-contract-pack/manifest.json",
+      "bytes": 337,
+      "lines": 11,
+      "sha256": "7d595bd8110c937268cda8dc6807c93c331ae349c39641e6342ce145b1ec3a63"
+    },
+    {
+      "filename": "design-contract-pack/scripts/check-design-contract.mjs",
+      "bytes": 2896,
+      "lines": 73,
+      "sha256": "d5a1392d2f387a1b80f0dc155ee2764a9a9697b531bf00020b7bf88b2c9459be"
+    },
+    {
+      "filename": "design-contract-pack/SKILL.md",
+      "bytes": 2781,
+      "lines": 37,
+      "sha256": "da51fdca2f55e0c6741b488334b0de595c24ff6c7dcbc9f3113346aa6a060124"
+    },
+    {
+      "filename": "PRODUCT-BUNDLE.md",
+      "bytes": 2853,
+      "lines": 38,
+      "sha256": "518629e75565460b38bb28a55710693b0e605b5d5f33797119b9238d2bd92bf4"
+    },
+    {
+      "filename": "README.md",
+      "bytes": 2050,
+      "lines": 39,
+      "sha256": "b91fa944ac5b0d4ce48cfbd28970cfba1adf18637e153cf2371e8e6a53028019"
+    },
+    {
+      "filename": "registry.json",
+      "bytes": 1585,
+      "lines": 45,
+      "sha256": "aa86786e1e4c3dad5cc92818b623aa33883c3a025e870158cec16cbe36691bd5"
+    },
+    {
+      "filename": "scripts/abos-check.mjs",
+      "bytes": 4005,
+      "lines": 112,
+      "sha256": "f1881bb3c5a1d7a1264ad556062426c6f607de33482c3b851d884b453f3939ac"
+    },
+    {
+      "filename": "tests/bundle.test.mjs",
+      "bytes": 2897,
+      "lines": 73,
+      "sha256": "3b43733f75c436411925579b005ceba471b4d2d45882b836b26288631759919e"
+    },
+    {
+      "filename": "weekly-rhythm-pack/manifest.json",
+      "bytes": 322,
+      "lines": 11,
+      "sha256": "8c863f146e1c2e73e7187537b9b0d002498fe1e2c8b3be9bb22da8a477124a1b"
+    },
+    {
+      "filename": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs",
+      "bytes": 2928,
+      "lines": 67,
+      "sha256": "0085af126001105ae2b7dde3aa955ee192ffdc1c7b52d730af3c19ff4fe7d4a4"
+    },
+    {
+      "filename": "weekly-rhythm-pack/SKILL.md",
+      "bytes": 2265,
+      "lines": 42,
+      "sha256": "3dc0111a9b092ebdd0ca06a78b182d17ffc93aef427556a492919974730a3d72"
+    }
+  ]
+}

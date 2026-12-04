@@ -55,5 +55,15 @@ Composite verdict: PASS / WARN / FAIL
 Required before publish: [list]
 ```
 
+## Quickstart (60 seconds — runnable CLI)
+
+Audit any Markdown or MDX directory locally or in CI with zero third-party dependencies (Node 20+):
+
+```bash
+node scripts/claims-guard.mjs fixtures/clean-launch-page.md
+node scripts/claims-guard.mjs ./docs --strict --json
+node --test tests/claims-guard.test.mjs
+```
+
 ---
-harness: agentic-business-os@v0.1.0 · MIT · lineage: frankx.ai @integrity-guard
+harness: agentic-business-os@v0.2.0 · MIT · lineage: frankx.ai @integrity-guard
