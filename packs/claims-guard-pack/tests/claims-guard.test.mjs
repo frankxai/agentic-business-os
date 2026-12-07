@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import test from 'node:test'
+
+import { auditCopy } from '../scripts/claims-guard.mjs'
+
+const PACK_DIR = path.resolve(import.meta.dirname, '..')
+
+test('clean launch fixture passes all 5 Claims Guard gates with zero errors', () => {
+  const clean = readFileSync(path.join(PACK_DIR, 'fixtures/clean-launch-page.md'), 'utf8')
+  const report = auditCopy(clean, 'fixtures/clean-launch-page.md')
+  assert.equal(report.composite, 'PASS', JSON.stringify(report.gates, null, 2))
+  assert.equal(report.gates.regulatedClaims.verdict, 'PASS')
+  assert.equal(report.gates.citations.verdict, 'PASS')
+  assert.equal(report.gates.brandVoice.verdict, 'PASS')
+  assert.equal(report.gates.aiSlopAndTrust.verdict, 'PASS')
+  assert.equal(report.gates.structure.verdict, 'PASS')
+})
+
+test('failing launch fixture triggers Gate 1-5 violations deterministically', () => {
+  const failing = readFileSync(path.join(PACK_DIR, 'fixtures/failing-launch-page.md'), 'utf8')
+  const report = auditCopy(failing, 'fixtures/failing-launch-page.md')
+  assert.equal(report.composite, 'FAIL')
+  assert.equal(report.gates.regulatedClaims.verdict, 'FAIL')
+  assert.equal(report.gates.citations.verdict, 'FAIL')
+  assert.notEqual(report.gates.brandVoice.verdict, 'PASS')
+  assert.equal(report.gates.aiSlopAndTrust.verdict, 'FAIL')
+  assert.notEqual(report.gates.structure.verdict, 'PASS')
+})
+
+test('Gate 1 blocks medical, financial guarantee, and unsubstantiated green claims', () => {
+  const sample = [
+    '# Product brief',
+    'Our system offers guaranteed returns with 100% sustainable infrastructure that heals fatigue.',
+    'See [documentation](https://example.com) to get started.',
+  ].join('\n')
+  const report = auditCopy(sample, 'sample.md')
+  const rules = new Set(report.gates.regulatedClaims.findings.map((f) => f.rule))
+  assert.equal(report.composite, 'FAIL')
+  assert.ok(rules.has('medical-claim'))
+  assert.ok(rules.has('financial-guarantee'))
+  assert.ok(rules.has('unsubstantiated-green'))
+})
