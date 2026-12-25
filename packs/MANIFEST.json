@@ -54,9 +54,9 @@
     },
     {
       "filename": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 8352,
-      "lines": 199,
-      "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879"
+      "bytes": 8783,
+      "lines": 209,
+      "sha256": "d2a490baafc5285f33f179b5cb4e585b8d0bd13d308270bf596fc21aecbc1203"
     },
     {
       "filename": "claims-guard-pack/SKILL.md",
@@ -66,9 +66,9 @@
     },
     {
       "filename": "claims-guard-pack/tests/claims-guard.test.mjs",
-      "bytes": 2081,
-      "lines": 44,
-      "sha256": "d37e27658b402a47b27937664665328e50079a7e317a6c2a2f7ab39b4ab549ea"
+      "bytes": 3602,
+      "lines": 78,
+      "sha256": "2778dfdc984edf609a7f844192ce53aa72e8738f88277d6621a68d68075c9eb0"
     },
     {
       "filename": "design-contract-pack/manifest.json",

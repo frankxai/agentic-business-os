@@ -42,3 +42,37 @@ test('Gate 1 blocks medical, financial guarantee, and unsubstantiated green clai
   assert.ok(rules.has('financial-guarantee'))
   assert.ok(rules.has('unsubstantiated-green'))
 })
+
+test('normal Markdown links satisfy the link check and count as citations', () => {
+  const links = [
+    '[docs](/docs)',
+    '[wiki](/wiki/Foo_(bar))',
+    '[![badge](badge.svg)](/status)',
+    '[see [1](/refs)',
+    '[empty]() then [docs](/docs)',
+  ]
+  for (const link of links) {
+    const report = auditCopy(`# Title\n50% faster builds, get started: ${link}`)
+    assert.equal(report.gates.structure.verdict, 'PASS', link)
+    assert.equal(report.gates.citations.verdict, 'PASS', link)
+  }
+})
+
+test('bracket text that is not a Markdown link is not counted as one', () => {
+  for (const text of ['[docs] (/docs)', '[](/docs)', '[docs]()', '[docs](/docs', ') [docs](/docs', 'docs](/docs)']) {
+    const report = auditCopy(`# Title\n50% faster builds, get started: ${text}`)
+    assert.deepEqual(report.gates.structure.findings.map((f) => f.rule), ['missing-link'], text)
+    assert.equal(report.gates.citations.verdict, 'WARN', text)
+  }
+})
+
+test('long runs of unclosed link syntax are audited in linear time', () => {
+  // The statistic makes the citation check run too. Quadratic matching took seconds here; linear takes milliseconds.
+  for (const run of ['['.repeat(100_000), '[a]('.repeat(25_000)]) {
+    const start = performance.now()
+    const report = auditCopy(`50% faster ${run}`)
+    const elapsed = performance.now() - start
+    assert.ok(elapsed < 1000, `${run.slice(0, 4)}... took ${Math.round(elapsed)} ms`)
+    assert.ok(report.gates.structure.findings.some((f) => f.rule === 'missing-link'))
+  }
+})
