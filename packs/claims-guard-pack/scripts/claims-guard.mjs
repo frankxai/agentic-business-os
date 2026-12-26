@@ -63,12 +63,13 @@ function collectMarkdownFiles(targets) {
 
 /**
  * True when text holds an inline Markdown link: [label](target).
- * Linear on hostile input. Labels exclude "[", so a run of "[" is scanned once, and only
- * text before the last ")" is searched, so an unclosed "(" never triggers a scan to the end.
+ * Same result as /\[[^\]]+\]\([^)]+\)/, but linear on hostile input. Each label is tried once,
+ * from the first "[" after the previous "]", so a run of "[" is not rescanned. Only text before
+ * the last ")" is searched, so an unclosed "(" never triggers a scan to the end.
  */
 function hasMarkdownLink(text) {
   const lastClose = text.lastIndexOf(')')
-  return lastClose !== -1 && /\[[^\[\]]+\]\([^)]/.test(text.slice(0, lastClose))
+  return lastClose !== -1 && /(?:^|\])[^\[\]]*\[[^\]]+\]\([^)]/.test(text.slice(0, lastClose))
 }
 
 function hasCitationInSection(line, nextLine = '') {

@@ -49,6 +49,7 @@ test('normal Markdown links satisfy the link check and count as citations', () =
     '[wiki](/wiki/Foo_(bar))',
     '[![badge](badge.svg)](/status)',
     '[see [1](/refs)',
+    '[operator \\[](/operators)',
     '[empty]() then [docs](/docs)',
   ]
   for (const link of links) {
@@ -68,7 +69,7 @@ test('bracket text that is not a Markdown link is not counted as one', () => {
 
 test('long runs of unclosed link syntax are audited in linear time', () => {
   // The statistic makes the citation check run too. Quadratic matching took seconds here; linear takes milliseconds.
-  for (const run of ['['.repeat(100_000), '[a]('.repeat(25_000)]) {
+  for (const run of ['['.repeat(100_000), '[a]('.repeat(25_000), ']'.repeat(100_000), '[]('.repeat(33_000)]) {
     const start = performance.now()
     const report = auditCopy(`50% faster ${run}`)
     const elapsed = performance.now() - start
