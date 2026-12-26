@@ -61,9 +61,20 @@ function collectMarkdownFiles(targets) {
   return files
 }
 
+/**
+ * True when text holds an inline Markdown link: [label](target).
+ * Same result as /\[[^\]]+\]\([^)]+\)/, but linear on hostile input. Each label is tried once,
+ * from the first "[" after the previous "]", so a run of "[" is not rescanned. Only text before
+ * the last ")" is searched, so an unclosed "(" never triggers a scan to the end.
+ */
+function hasMarkdownLink(text) {
+  const lastClose = text.lastIndexOf(')')
+  return lastClose !== -1 && /(?:^|\])[^\[\]]*\[[^\]]+\]\([^)]/.test(text.slice(0, lastClose))
+}
+
 function hasCitationInSection(line, nextLine = '') {
   const combined = `${line} ${nextLine}`
-  return /https?:\/\/|\[[^\]]+\]\([^)]+\)|\b(source:|according to|study|measured \d{4})/i.test(combined)
+  return hasMarkdownLink(combined) || /https?:\/\/|\b(source:|according to|study|measured \d{4})/i.test(combined)
 }
 
 export function auditCopy(text, label = 'input.md') {
@@ -89,7 +100,7 @@ export function auditCopy(text, label = 'input.md') {
     const lineNo = i + 1
 
     if (/^#\s+\S/.test(line.trim())) hasH1 = true
-    if (/\[[^\]]+\]\([^)]+\)|https?:\/\//.test(line)) hasLink = true
+    if (hasMarkdownLink(line) || /https?:\/\//.test(line)) hasLink = true
     if (/\b(get|start|download|request access|join waitlist|read the guide|try now|run the|buy)\b/i.test(line)) hasCta = true
 
     // Gate 1: Regulated claims (BLOCKING)
