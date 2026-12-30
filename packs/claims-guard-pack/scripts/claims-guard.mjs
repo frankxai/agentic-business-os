@@ -63,7 +63,10 @@ function collectMarkdownFiles(targets) {
 
 function hasCitationInSection(line, nextLine = '') {
   const combined = `${line} ${nextLine}`
-  return /https?:\/\/|\[[^\]]+\]\([^)]+\)|\b(source:|according to|study|measured \d{4})/i.test(combined)
+  // A link, a named source or a year. "A study found" on its own names nobody.
+  return /https?:\/\/|\[[^\]]+\]\([^)]+\)|\bsource:\s*\S/i.test(combined)
+    || /\baccording to (?!(?:an?|our|the|some|many|new|recent|one|this)\b)\S/i.test(combined)
+    || /\b(?:study|survey|report|measured)\b[^.\n]*\b(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b[^.\n]*\b(?:study|survey|report)\b/i.test(combined)
 }
 
 export function auditCopy(text, label = 'input.md') {
@@ -74,7 +77,8 @@ export function auditCopy(text, label = 'input.md') {
   const gate4 = []
   const gate5 = []
 
-  const lowerText = text.toLowerCase()
+  // A link's own address never counts as telling the reader about it.
+  const prose = text.replace(/https?:\/\/\S+/g, ' ').toLowerCase()
   const words = text.trim().split(/\s+/).filter(Boolean).length || 1
   const emDashCount = (text.match(/\u2014/g) || []).length
   const emDashPer200 = (emDashCount / words) * 200
@@ -122,7 +126,7 @@ export function auditCopy(text, label = 'input.md') {
     const urg = line.match(URGENCY_RX)
     if (urg) gate4.push({ line: lineNo, rule: 'fake-urgency', match: urg[0] })
     if (NOT_JUST_RX.test(line)) gate4.push({ line: lineNo, rule: 'contrasting-formula', match: line.trim().slice(0, 80) })
-    if (AFFILIATE_QUERY_RX.test(line) && !lowerText.includes('affiliate') && !lowerText.includes('commission')) {
+    if (AFFILIATE_QUERY_RX.test(line) && !prose.includes('affiliate') && !prose.includes('commission')) {
       gate4.push({ line: lineNo, rule: 'undisclosed-affiliate', match: 'referral query parameter without disclosure' })
     }
   }

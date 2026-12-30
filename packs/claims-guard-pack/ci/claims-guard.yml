@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run Claims Guard audit
-        run: node packs/claims-guard-pack/scripts/claims-guard.mjs content docs --strict
+        run: node claims-guard-pack/scripts/claims-guard.mjs content docs --strict

@@ -1,6 +1,6 @@
 # Agentic Business OS Pack Bundle — product manifest
 
-**Product id (agenticincome catalog):** `abos-pack-bundle` · **Version:** 0.2.0 (pack versions per `registry.json` & `MANIFEST.json`) · **Sold via:** Polar (agenticincome.ai) · **Status:** gated, not yet on sale
+**Product id (agenticincome catalog):** `abos-pack-bundle` · **Version:** 0.2.0 (pack versions per `registry.json` & `MANIFEST.json`) · **Price:** free · **Download:** https://www.agenticincome.ai/downloads/abos-pack-bundle.zip
 
 ## What it is
 
@@ -30,9 +30,9 @@ A founder running a real business through AI sessions who wants runnable operati
 ## What it is NOT
 
 - **Not a hosted SaaS app.** All CLIs run locally on standard Node.js (`>=20`) with zero external dependencies, paired with agent skill prompts.
-- **Not exclusive content.** Every pack is MIT-licensed and public in this repository ([frankxai/agentic-business-os](https://github.com/frankxai/agentic-business-os)). The paid bundle is the packaged, versioned edition delivered through checkout; buying it supports development. MIT terms apply either way.
+- **Not exclusive content.** Every pack is MIT-licensed and public in this repository ([frankxai/agentic-business-os](https://github.com/frankxai/agentic-business-os)). The download holds the same packs in one zip.
 - **No business-outcome claims.** The packs impose discipline; they do not promise revenue.
 
-## Packaging note (for the operator, not the buyer)
+## Packaging note
 
-At sale time, zip the `packs/` directory as `abos-pack-bundle-v0.2.0.zip` and upload to the Polar product's File Downloads benefit. The agenticincome catalog entry stays status-gated until that upload exists.
+The zip is built in the agenticincome repository by `scripts/build-free-kits.mjs` from a copy of these files. After a change here, copy the files there and run that script.

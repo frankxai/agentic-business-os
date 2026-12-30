@@ -12,9 +12,9 @@
     },
     {
       "filename": "business-intelligence-pack/scripts/bi-vault.mjs",
-      "bytes": 2985,
-      "lines": 78,
-      "sha256": "8f4ae5b9fee94eb17a73199869b38f1639357173c7e43dd4ce371d43b19079cf"
+      "bytes": 3209,
+      "lines": 80,
+      "sha256": "3bf94fca1420a12c8fc6e8212ba0afba74dd7c3148b1bb98fb8dc73ad1f7ce65"
     },
     {
       "filename": "business-intelligence-pack/SKILL.md",
@@ -24,9 +24,9 @@
     },
     {
       "filename": "claims-guard-pack/ci/claims-guard.yml",
-      "bytes": 448,
+      "bytes": 442,
       "lines": 20,
-      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+      "sha256": "851e0b44fc858c76308404aa7c791fb50488f24a5561d6770ce3424d87f47570"
     },
     {
       "filename": "claims-guard-pack/fixtures/clean-launch-page.md",
@@ -48,15 +48,15 @@
     },
     {
       "filename": "claims-guard-pack/PRODUCT.md",
-      "bytes": 2830,
+      "bytes": 2727,
       "lines": 41,
-      "sha256": "f3fe69a091f3002184ed185b1595c8c49a6b5a2fc39e16d887b61bd1f8f7a888"
+      "sha256": "0e38f5e495736655674e55f588c356fee5ad8cbeb660df1ed3c69e46713567ce"
     },
     {
       "filename": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 8352,
-      "lines": 199,
-      "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879"
+      "bytes": 8726,
+      "lines": 203,
+      "sha256": "775748bf8bb9014ea4ff1fc61af9dcedc91c10d4bb6e76229db0ec1967668ba1"
     },
     {
       "filename": "claims-guard-pack/SKILL.md",
@@ -66,9 +66,9 @@
     },
     {
       "filename": "claims-guard-pack/tests/claims-guard.test.mjs",
-      "bytes": 2081,
-      "lines": 44,
-      "sha256": "d37e27658b402a47b27937664665328e50079a7e317a6c2a2f7ab39b4ab549ea"
+      "bytes": 2909,
+      "lines": 57,
+      "sha256": "5168cfaa42d95d77446902b1778ee02ab2f434e9adc5503edc5abbba0d965fc7"
     },
     {
       "filename": "design-contract-pack/manifest.json",
@@ -90,9 +90,9 @@
     },
     {
       "filename": "PRODUCT-BUNDLE.md",
-      "bytes": 2853,
+      "bytes": 2706,
       "lines": 38,
-      "sha256": "518629e75565460b38bb28a55710693b0e605b5d5f33797119b9238d2bd92bf4"
+      "sha256": "35a50349263082f5ab2794f9e7e54b8fcafc6a2ab5a3f6d9226497a2b3b13fec"
     },
     {
       "filename": "README.md",
