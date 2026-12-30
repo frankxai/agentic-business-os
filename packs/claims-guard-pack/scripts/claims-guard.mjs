@@ -63,7 +63,10 @@ function collectMarkdownFiles(targets) {
 
 function hasCitationInSection(line, nextLine = '') {
   const combined = `${line} ${nextLine}`
-  return /https?:\/\/|\[[^\]]+\]\([^)]+\)|\b(source:|according to|study|measured \d{4})/i.test(combined)
+  // A link, a named source or a year. "A study found" on its own names nobody.
+  return /https?:\/\/|\[[^\]]+\]\([^)]+\)|\bsource:\s*\S/i.test(combined)
+    || /\baccording to (?!(?:an?|our|the|some|many|new|recent|one|this)\b)\S/i.test(combined)
+    || /\b(?:study|survey|report|measured)\b[^.\n]*\b(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b[^.\n]*\b(?:study|survey|report)\b/i.test(combined)
 }
 
 export function auditCopy(text, label = 'input.md') {

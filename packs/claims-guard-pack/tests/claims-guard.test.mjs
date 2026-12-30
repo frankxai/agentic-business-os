@@ -49,3 +49,9 @@ test('a partner link does not count as its own disclosure', () => {
   assert.deepEqual(rules(`# Tool\n\nBuy it: ${link}`), ['undisclosed-affiliate'])
   assert.deepEqual(rules(`# Tool\n\nThis is an affiliate link.\n\nBuy it: ${link}`), [])
 })
+
+test('a number needs a source the reader can find', () => {
+  const uncited = (line) => auditCopy(`# Page\n\n${line}`).gates.citations.findings.length
+  for (const line of ['Our study found a 40% increase in sales.', '40% faster, according to our team.']) assert.equal(uncited(line), 1, line)
+  for (const line of ['40% faster, according to Gartner.', 'We measured it in May 2026: 40% faster.']) assert.equal(uncited(line), 0, line)
+})

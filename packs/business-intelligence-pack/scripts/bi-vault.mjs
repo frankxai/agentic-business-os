@@ -44,9 +44,11 @@ function isMain() {
 if (isMain()) {
   const args = process.argv.slice(2)
   const asJson = args.includes('--json')
-  const targets = args.filter((a) => !a.startsWith('--'))
-  if (targets.length === 0) {
-    process.stderr.write('Usage: node scripts/bi-vault.mjs <file-or-dir...> [--json]\n')
+  const ageAt = args.indexOf('--max-age-days')
+  const maxAgeDays = ageAt === -1 ? 90 : Number(args[ageAt + 1] || NaN)
+  const targets = args.filter((a, i) => !a.startsWith('--') && (ageAt === -1 || i !== ageAt + 1))
+  if (targets.length === 0 || !(maxAgeDays >= 0)) {
+    process.stderr.write('Usage: node scripts/bi-vault.mjs <file-or-dir...> [--max-age-days 90] [--json]\n')
     process.exit(2)
   }
 
@@ -62,7 +64,7 @@ if (isMain()) {
     }
   }
 
-  const results = files.map((f) => checkDecisionRecord(readFileSync(f, 'utf8'), path.basename(f)))
+  const results = files.map((f) => checkDecisionRecord(readFileSync(f, 'utf8'), path.basename(f), undefined, maxAgeDays))
   const ok = results.every((r) => r.ok)
 
   if (asJson) {
