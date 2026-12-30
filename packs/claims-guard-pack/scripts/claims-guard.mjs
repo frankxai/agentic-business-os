@@ -74,7 +74,8 @@ export function auditCopy(text, label = 'input.md') {
   const gate4 = []
   const gate5 = []
 
-  const lowerText = text.toLowerCase()
+  // A link's own address never counts as telling the reader about it.
+  const prose = text.replace(/https?:\/\/\S+/g, ' ').toLowerCase()
   const words = text.trim().split(/\s+/).filter(Boolean).length || 1
   const emDashCount = (text.match(/\u2014/g) || []).length
   const emDashPer200 = (emDashCount / words) * 200
@@ -122,7 +123,7 @@ export function auditCopy(text, label = 'input.md') {
     const urg = line.match(URGENCY_RX)
     if (urg) gate4.push({ line: lineNo, rule: 'fake-urgency', match: urg[0] })
     if (NOT_JUST_RX.test(line)) gate4.push({ line: lineNo, rule: 'contrasting-formula', match: line.trim().slice(0, 80) })
-    if (AFFILIATE_QUERY_RX.test(line) && !lowerText.includes('affiliate') && !lowerText.includes('commission')) {
+    if (AFFILIATE_QUERY_RX.test(line) && !prose.includes('affiliate') && !prose.includes('commission')) {
       gate4.push({ line: lineNo, rule: 'undisclosed-affiliate', match: 'referral query parameter without disclosure' })
     }
   }

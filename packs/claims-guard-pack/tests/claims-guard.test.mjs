@@ -42,3 +42,10 @@ test('Gate 1 blocks medical, financial guarantee, and unsubstantiated green clai
   assert.ok(rules.has('financial-guarantee'))
   assert.ok(rules.has('unsubstantiated-green'))
 })
+
+test('a partner link does not count as its own disclosure', () => {
+  const rules = (text) => auditCopy(text).gates.aiSlopAndTrust.findings.map(({ rule }) => rule)
+  const link = 'https://example.com/?affiliate=123'
+  assert.deepEqual(rules(`# Tool\n\nBuy it: ${link}`), ['undisclosed-affiliate'])
+  assert.deepEqual(rules(`# Tool\n\nThis is an affiliate link.\n\nBuy it: ${link}`), [])
+})
